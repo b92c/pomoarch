@@ -8,6 +8,8 @@ const STORAGE_KEYS = {
 };
 
 const SUPPORTED_LANGS = ['en', 'pt'];
+const POMO_XP_REWARD = 25;
+const QUEST_XP_REWARD = 10;
 
 function detectClientLanguage(navObj = typeof navigator !== 'undefined' ? navigator : undefined) {
   const candidates =
@@ -221,9 +223,9 @@ const DEFAULT_TASKS_I18N = {
 function buildDefaultTasks(lang) {
   const dict = DEFAULT_TASKS_I18N[normalizeLang(lang)];
   return [
-    { id: 'q1', text: dict.q1, tag: 'RICE', est: 2, donePomos: 0, completed: false },
-    { id: 'q2', text: dict.q2, tag: 'CODE', est: 1, donePomos: 0, completed: false },
-    { id: 'q3', text: dict.q3, tag: 'STUDY', est: 2, donePomos: 1, completed: true },
+    { id: 'q1', text: dict.q1, tag: 'RICE', est: 2, donePomos: 0, completed: false, xpAwarded: false },
+    { id: 'q2', text: dict.q2, tag: 'CODE', est: 1, donePomos: 0, completed: false, xpAwarded: false },
+    { id: 'q3', text: dict.q3, tag: 'STUDY', est: 2, donePomos: 1, completed: true, xpAwarded: false },
   ];
 }
 
@@ -444,7 +446,13 @@ function loadAll() {
 
     const savedTasks = localStorage.getItem(STORAGE_KEYS.TASKS);
     if (savedTasks) {
-      state.tasks = JSON.parse(savedTasks);
+      state.tasks = JSON.parse(savedTasks).map((task) => ({
+        ...task,
+        xpAwarded:
+          typeof task.xpAwarded === 'boolean'
+            ? task.xpAwarded
+            : Boolean(task.completed && (state.level > 1 || state.xp > 0)),
+      }));
     } else {
       state.tasks = buildDefaultTasks(state.config.lang);
     }
@@ -592,7 +600,7 @@ function handlePhaseComplete() {
     state.completedPomos += 1;
     state.focusMinutesTotal += state.config.focusMin;
     state.streak += 1;
-    grantXp(25);
+    adjustXp(POMO_XP_REWARD);
 
     if (state.activeQuestId) {
       const quest = state.tasks.find((tItem) => tItem.id === state.activeQuestId);
@@ -624,11 +632,31 @@ function nextPhase() {
   }
 }
 
+function adjustXp(delta) {
+  const currentTotal = Math.max(0, (state.level - 1) * 100 + state.xp);
+  const nextTotal = Math.max(0, currentTotal + delta);
+  state.level = Math.floor(nextTotal / 100) + 1;
+  state.xp = nextTotal % 100;
+}
+
 function grantXp(amount) {
-  state.xp += amount;
-  while (state.xp >= 100) {
-    state.xp -= 100;
-    state.level += 1;
+  adjustXp(amount);
+}
+
+function toggleTaskCompletion(task, isCompleted) {
+  task.completed = Boolean(isCompleted);
+  if (task.completed) {
+    if (!task.xpAwarded) {
+      adjustXp(QUEST_XP_REWARD);
+      task.xpAwarded = true;
+    }
+    sfx.questDone();
+  } else {
+    if (task.xpAwarded) {
+      adjustXp(-QUEST_XP_REWARD);
+      task.xpAwarded = false;
+    }
+    sfx.click();
   }
 }
 
@@ -738,13 +766,7 @@ function renderTasks() {
     checkbox.type = 'checkbox';
     checkbox.checked = task.completed;
     checkbox.addEventListener('change', () => {
-      task.completed = checkbox.checked;
-      if (task.completed) {
-        sfx.questDone();
-        grantXp(10);
-      } else {
-        sfx.click();
-      }
+      toggleTaskCompletion(task, checkbox.checked);
       saveAll();
       renderTasks();
     });
@@ -999,6 +1021,7 @@ function setupListeners() {
       est: Number(el.taskEstSelect.value) || 1,
       donePomos: 0,
       completed: false,
+      xpAwarded: false,
     });
     el.newTaskInput.value = '';
     saveAll();
