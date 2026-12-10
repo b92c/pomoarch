@@ -651,7 +651,24 @@ body.crt-enabled .crt-overlay {
 
 .cli-options-row {
   display: flex;
+  flex-wrap: wrap;
   gap: 8px;
+}
+
+.cli-custom-input {
+  background: var(--bg-crust);
+  color: var(--text-main);
+  border: 2px solid var(--arch-cyan);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  padding: 6px 8px;
+  min-width: 90px;
+  max-width: 130px;
+}
+
+.cli-custom-est {
+  min-width: 68px;
+  max-width: 76px;
 }
 
 .cli-select {
@@ -697,22 +714,84 @@ body.crt-enabled .crt-overlay {
 }
 
 .quest-list {
+  position: relative;
   list-style: none;
   display: flex;
   flex-direction: column;
   gap: 8px;
   max-height: 330px;
   overflow-y: auto;
+  padding: 2px;
+}
+
+.quest-list[data-drop]::before,
+.quest-list[data-drop]::after {
+  content: "";
+  position: fixed;
+  pointer-events: none;
+  z-index: 30;
+}
+
+.quest-list[data-drop]::before {
+  left: calc(var(--drop-x, 0px) - 5px);
+  top: calc(var(--drop-y, 0px) - 4px);
+  width: 8px;
+  height: 8px;
+  background: var(--arch-cyan-bright);
+  border: 2px solid var(--bg-crust);
+}
+
+.quest-list[data-drop]::after {
+  left: var(--drop-x, 0px);
+  top: calc(var(--drop-y, 0px) - 1px);
+  width: var(--drop-w, 0px);
+  height: 2px;
+  background: var(--arch-cyan-bright);
 }
 
 .quest-item {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
   background: var(--bg-mantle);
   border: 2px solid var(--border-muted);
   padding: 8px 10px;
+  scroll-margin: 12px;
+}
+
+.quest-item.is-lifted {
+  position: relative;
+  z-index: 20;
+  pointer-events: none;
+  box-shadow: 5px 5px 0 var(--pixel-shadow);
+  border-color: var(--arch-cyan-bright);
+}
+
+.quest-drag-handle {
+  background: var(--bg-surface);
+  color: var(--text-muted);
+  border: 1px solid var(--border-muted);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1;
+  padding: 4px 5px;
+  cursor: grab;
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.quest-drag-handle:hover,
+.quest-drag-handle:focus-visible {
+  color: var(--arch-cyan-bright);
+  border-color: var(--arch-cyan);
+}
+
+html.is-dragging-quest,
+html.is-dragging-quest * {
+  cursor: grabbing !important;
 }
 
 .quest-item.is-active-quest {
@@ -728,8 +807,8 @@ body.crt-enabled .crt-overlay {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  flex: 1;
-  min-width: 0;
+  flex: 1 1 140px;
+  min-width: 140px;
   cursor: pointer;
 }
 
@@ -740,6 +819,7 @@ body.crt-enabled .crt-overlay {
 
 .quest-meta {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 6px;
 }
@@ -769,8 +849,19 @@ body.crt-enabled .crt-overlay {
   cursor: pointer;
 }
 
-.quest-action-btn:hover {
+.quest-action-btn:hover:not(:disabled) {
   border-color: var(--arch-cyan);
+}
+
+.quest-action-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .quest-item {
+    transition: none !important;
+  }
 }
 
 .quest-del-btn {

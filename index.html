@@ -231,15 +231,35 @@
                             <option value="CODE">[CODE]</option>
                             <option value="STUDY">[STUDY]</option>
                             <option value="RICE">[RICE]</option>
-                            <option value="BOSS">[BOSS]</option>
+                            <option value="__CUSTOM__" data-i18n="tagCustomOption">[+ CUSTOM...]</option>
                         </select>
+                        <input
+                            type="text"
+                            id="customTagInput"
+                            class="cli-custom-input"
+                            maxlength="14"
+                            placeholder="TAG..."
+                            data-i18n-placeholder="customTagPlaceholder"
+                            aria-label="Custom tag name"
+                            data-i18n-aria="customTagAria"
+                            hidden
+                        >
                         <select id="taskEstSelect" class="cli-select" aria-label="Estimated pomodoros" data-i18n-aria="taskEstAria">
                             <option value="1">1 🍅</option>
                             <option value="2" selected>2 🍅</option>
-                            <option value="3">3 🍅</option>
-                            <option value="4">4 🍅</option>
-                            <option value="5">5 🍅</option>
+                            <option value="__CUSTOM__" data-i18n="estCustomOption">Custom 🍅...</option>
                         </select>
+                        <input
+                            type="number"
+                            id="customEstInput"
+                            class="cli-custom-input cli-custom-est"
+                            min="1"
+                            max="99"
+                            value="3"
+                            aria-label="Custom pomodoro count"
+                            data-i18n-aria="customEstAria"
+                            hidden
+                        >
                         <button type="submit" class="arcade-btn btn-exec" id="addTaskBtn">[+ EXEC]</button>
                     </div>
                 </form>
@@ -258,6 +278,7 @@
 
                 <!-- Task List -->
                 <ul class="quest-list" id="questList" aria-live="polite"></ul>
+                <div id="questLiveRegion" class="sr-only" aria-live="polite" aria-atomic="true"></div>
             </div>
         </section>
 

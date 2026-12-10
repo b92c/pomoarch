@@ -68,12 +68,23 @@ const I18N = {
     taskPlaceholder: 'e.g., configure hyprland.conf...',
     taskTagAria: 'Task tag',
     taskEstAria: 'Estimated pomodoros',
+    tagCustomOption: '[+ CUSTOM...]',
+    customTagPlaceholder: 'TAG...',
+    customTagAria: 'Custom tag name',
+    estCustomOption: 'Custom 🍅...',
+    customEstAria: 'Custom pomodoro count',
     filterGroupAria: 'Filter tasks',
     filterAll: 'ALL',
     filterPending: 'PENDING',
     filterCleared: 'CLEARED',
     clearCompletedTitle: 'Remove completed tasks',
     emptyQuests: '> no quests in this filter.',
+    moveTopTitle: 'Move to top',
+    moveUpTitle: 'Move up',
+    moveDownTitle: 'Move down',
+    dragHandleAria: 'Reorder quest {title}',
+    movedToPosition: 'Moved {title} to position {pos} of {total}.',
+    dragCancelled: 'Reordering cancelled.',
     focusQuestTitle: 'Set as Active Quest',
     deleteQuestTitle: 'Delete quest',
     fetchFocusLabel: 'Focus Time:',
@@ -158,12 +169,23 @@ const I18N = {
     taskPlaceholder: 'ex: configurar hyprland.conf...',
     taskTagAria: 'Tag da tarefa',
     taskEstAria: 'Pomodoros estimados',
+    tagCustomOption: '[+ PERSONALIZADA...]',
+    customTagPlaceholder: 'TAG...',
+    customTagAria: 'Nome da tag personalizada',
+    estCustomOption: 'Personalizado 🍅...',
+    customEstAria: 'Quantidade personalizada de pomodoros',
     filterGroupAria: 'Filtrar tarefas',
     filterAll: 'TODAS',
     filterPending: 'PENDENTES',
     filterCleared: 'CONCLUÍDAS',
     clearCompletedTitle: 'Remover tarefas concluídas',
     emptyQuests: '> nenhuma quest neste filtro.',
+    moveTopTitle: 'Mover para o topo',
+    moveUpTitle: 'Mover para cima',
+    moveDownTitle: 'Mover para baixo',
+    dragHandleAria: 'Reordenar quest {title}',
+    movedToPosition: '{title} movida para a posição {pos} de {total}.',
+    dragCancelled: 'Reordenação cancelada.',
     focusQuestTitle: 'Definir como Quest Ativa',
     deleteQuestTitle: 'Excluir quest',
     fetchFocusLabel: 'Tempo de Foco:',
@@ -329,10 +351,13 @@ const el =
         taskForm: document.getElementById('taskForm'),
         newTaskInput: document.getElementById('newTaskInput'),
         taskTagSelect: document.getElementById('taskTagSelect'),
+        customTagInput: document.getElementById('customTagInput'),
         taskEstSelect: document.getElementById('taskEstSelect'),
+        customEstInput: document.getElementById('customEstInput'),
         filterBtns: document.querySelectorAll('.filter-btn[data-filter]'),
         clearCompletedBtn: document.getElementById('clearCompletedBtn'),
         questList: document.getElementById('questList'),
+        questLiveRegion: document.getElementById('questLiveRegion'),
 
         // Fastfetch
         fetchFocusTime: document.getElementById('fetchFocusTime'),
@@ -446,13 +471,16 @@ function loadAll() {
 
     const savedTasks = localStorage.getItem(STORAGE_KEYS.TASKS);
     if (savedTasks) {
-      state.tasks = JSON.parse(savedTasks).map((task) => ({
+      const loadedTasks = JSON.parse(savedTasks).map((task) => ({
         ...task,
         xpAwarded:
           typeof task.xpAwarded === 'boolean'
             ? task.xpAwarded
             : Boolean(task.completed && (state.level > 1 || state.xp > 0)),
       }));
+      const pending = loadedTasks.filter((task) => !task.completed);
+      const completed = loadedTasks.filter((task) => task.completed);
+      state.tasks = [...pending, ...completed];
     } else {
       state.tasks = buildDefaultTasks(state.config.lang);
     }
@@ -643,6 +671,109 @@ function grantXp(amount) {
   adjustXp(amount);
 }
 
+function resolveTaskTag(selectValue, customInputValue) {
+  if (selectValue !== '__CUSTOM__') {
+    return selectValue || 'CODE';
+  }
+  const cleaned = String(customInputValue || '')
+    .trim()
+    .replace(/[\[\]]/g, '')
+    .slice(0, 14)
+    .toUpperCase();
+  return cleaned || 'CUSTOM';
+}
+
+function resolveTaskEstimate(selectValue, customInputValue) {
+  if (selectValue !== '__CUSTOM__') {
+    return Math.min(99, Math.max(1, Number.parseInt(selectValue, 10) || 1));
+  }
+  const parsed = Number.parseInt(customInputValue, 10);
+  if (Number.isNaN(parsed)) return 1;
+  return Math.min(99, Math.max(1, parsed));
+}
+
+function getPendingCount() {
+  return state.tasks.filter((task) => !task.completed).length;
+}
+
+function repositionTaskOnToggle(task) {
+  const idx = state.tasks.indexOf(task);
+  if (idx === -1) return;
+  state.tasks.splice(idx, 1);
+  if (task.completed) {
+    state.tasks.push(task);
+  } else {
+    const firstCompletedIdx = state.tasks.findIndex((item) => item.completed);
+    if (firstCompletedIdx === -1) {
+      state.tasks.push(task);
+    } else {
+      state.tasks.splice(firstCompletedIdx, 0, task);
+    }
+  }
+}
+
+function moveTaskToIndex(taskId, targetIndex) {
+  const pendingCount = getPendingCount();
+  if (pendingCount <= 1) return { moved: false, newIndex: 0, pendingCount };
+
+  const currentIndex = state.tasks.findIndex((item) => item.id === taskId);
+  if (currentIndex === -1 || state.tasks[currentIndex].completed) {
+    return { moved: false, newIndex: currentIndex, pendingCount };
+  }
+
+  const clampedTarget = Math.min(pendingCount - 1, Math.max(0, targetIndex));
+  if (clampedTarget === currentIndex) {
+    return { moved: false, newIndex: currentIndex, pendingCount };
+  }
+
+  const [movedTask] = state.tasks.splice(currentIndex, 1);
+  state.tasks.splice(clampedTarget, 0, movedTask);
+  return { moved: true, newIndex: clampedTarget, pendingCount };
+}
+
+function moveTaskToTop(taskId) {
+  return moveTaskToIndex(taskId, 0);
+}
+
+function moveTaskByOffset(taskId, delta) {
+  const currentIndex = state.tasks.findIndex((item) => item.id === taskId);
+  if (currentIndex === -1) return { moved: false, newIndex: -1, pendingCount: getPendingCount() };
+  return moveTaskToIndex(taskId, currentIndex + delta);
+}
+
+let liveAnnounceTimer = null;
+function announceQuestMove(message) {
+  if (!el.questLiveRegion) return;
+  el.questLiveRegion.textContent = '';
+  clearTimeout(liveAnnounceTimer);
+  liveAnnounceTimer = setTimeout(() => {
+    el.questLiveRegion.textContent = message;
+  }, 150);
+}
+
+function restoreQuestFocus(taskId, preferredSelector) {
+  if (!el.questList) return;
+  const item = el.questList.querySelector(`.quest-item[data-task-id="${taskId}"]`);
+  if (!item) return;
+  item.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+
+  const candidates = [
+    preferredSelector,
+    '[data-move-role="down"]',
+    '[data-move-role="up"]',
+    '[data-move-role="top"]',
+    '.quest-drag-handle',
+  ];
+  for (const selector of candidates) {
+    if (!selector) continue;
+    const btn = item.querySelector(selector);
+    if (btn && !btn.disabled) {
+      btn.focus({ preventScroll: true });
+      return;
+    }
+  }
+}
+
 function toggleTaskCompletion(task, isCompleted) {
   task.completed = Boolean(isCompleted);
   if (task.completed) {
@@ -658,6 +789,7 @@ function toggleTaskCompletion(task, isCompleted) {
     }
     sfx.click();
   }
+  repositionTaskOnToggle(task);
 }
 
 /* =========================================================
@@ -756,8 +888,44 @@ function renderTasks() {
   filtered.forEach((task) => {
     const li = document.createElement('li');
     li.className = 'quest-item';
+    li.dataset.taskId = task.id;
     if (task.completed) li.classList.add('is-done');
     if (task.id === state.activeQuestId) li.classList.add('is-active-quest');
+
+    const pendingIndex = !task.completed ? state.tasks.indexOf(task) : -1;
+    const canReorder = !task.completed && state.taskFilter !== 'cleared' && pendingCount > 1;
+
+    if (!task.completed && state.taskFilter !== 'cleared') {
+      const handle = document.createElement('button');
+      handle.type = 'button';
+      handle.className = 'quest-drag-handle';
+      handle.textContent = '⋮⋮';
+      handle.setAttribute('aria-label', t('dragHandleAria', { title: task.text }));
+      if (!canReorder) handle.disabled = true;
+      handle.addEventListener('keydown', (e) => {
+        let res = null;
+        if (e.key === 'ArrowUp') {
+          e.preventDefault();
+          res = moveTaskByOffset(task.id, -1);
+        } else if (e.key === 'ArrowDown') {
+          e.preventDefault();
+          res = moveTaskByOffset(task.id, 1);
+        } else if (e.key === 'Home') {
+          e.preventDefault();
+          res = moveTaskToTop(task.id);
+        }
+        if (res && res.moved) {
+          sfx.click();
+          saveAll();
+          renderTasks();
+          restoreQuestFocus(task.id, '.quest-drag-handle');
+          announceQuestMove(
+            t('movedToPosition', { title: task.text, pos: res.newIndex + 1, total: res.pendingCount })
+          );
+        }
+      });
+      li.appendChild(handle);
+    }
 
     const label = document.createElement('label');
     label.className = 'quest-label';
@@ -789,6 +957,73 @@ function renderTasks() {
     count.className = 'quest-pomo-count';
     count.textContent = `${task.donePomos}/${task.est}🍅`;
 
+    if (!task.completed && state.taskFilter !== 'cleared') {
+      const topBtn = document.createElement('button');
+      topBtn.type = 'button';
+      topBtn.className = 'quest-action-btn';
+      topBtn.dataset.moveRole = 'top';
+      topBtn.title = t('moveTopTitle');
+      topBtn.setAttribute('aria-label', `${t('moveTopTitle')}: ${task.text}`);
+      topBtn.textContent = '[⬆]';
+      topBtn.disabled = pendingIndex <= 0;
+      topBtn.addEventListener('click', () => {
+        sfx.click();
+        const res = moveTaskToTop(task.id);
+        if (res.moved) {
+          saveAll();
+          renderTasks();
+          restoreQuestFocus(task.id, '[data-move-role="top"]');
+          announceQuestMove(t('movedToPosition', { title: task.text, pos: 1, total: res.pendingCount }));
+        }
+      });
+
+      const upBtn = document.createElement('button');
+      upBtn.type = 'button';
+      upBtn.className = 'quest-action-btn';
+      upBtn.dataset.moveRole = 'up';
+      upBtn.title = t('moveUpTitle');
+      upBtn.setAttribute('aria-label', `${t('moveUpTitle')}: ${task.text}`);
+      upBtn.textContent = '[↑]';
+      upBtn.disabled = pendingIndex <= 0;
+      upBtn.addEventListener('click', () => {
+        sfx.click();
+        const res = moveTaskByOffset(task.id, -1);
+        if (res.moved) {
+          saveAll();
+          renderTasks();
+          restoreQuestFocus(task.id, '[data-move-role="up"]');
+          announceQuestMove(
+            t('movedToPosition', { title: task.text, pos: res.newIndex + 1, total: res.pendingCount })
+          );
+        }
+      });
+
+      const downBtn = document.createElement('button');
+      downBtn.type = 'button';
+      downBtn.className = 'quest-action-btn';
+      downBtn.dataset.moveRole = 'down';
+      downBtn.title = t('moveDownTitle');
+      downBtn.setAttribute('aria-label', `${t('moveDownTitle')}: ${task.text}`);
+      downBtn.textContent = '[↓]';
+      downBtn.disabled = pendingIndex === -1 || pendingIndex >= pendingCount - 1;
+      downBtn.addEventListener('click', () => {
+        sfx.click();
+        const res = moveTaskByOffset(task.id, 1);
+        if (res.moved) {
+          saveAll();
+          renderTasks();
+          restoreQuestFocus(task.id, '[data-move-role="down"]');
+          announceQuestMove(
+            t('movedToPosition', { title: task.text, pos: res.newIndex + 1, total: res.pendingCount })
+          );
+        }
+      });
+
+      meta.append(tag, count, topBtn, upBtn, downBtn);
+    } else {
+      meta.append(tag, count);
+    }
+
     const focusBtn = document.createElement('button');
     focusBtn.type = 'button';
     focusBtn.className = 'quest-action-btn';
@@ -814,7 +1049,7 @@ function renderTasks() {
       renderTasks();
     });
 
-    meta.append(tag, count, focusBtn, delBtn);
+    meta.append(focusBtn, delBtn);
     li.append(label, meta);
     el.questList.appendChild(li);
   });
@@ -1007,23 +1242,47 @@ function setupListeners() {
     saveAll();
   });
 
+  if (el.taskTagSelect && el.customTagInput) {
+    el.taskTagSelect.addEventListener('change', () => {
+      const isCustom = el.taskTagSelect.value === '__CUSTOM__';
+      el.customTagInput.hidden = !isCustom;
+      el.customTagInput.required = isCustom;
+      if (isCustom) el.customTagInput.focus();
+    });
+  }
+
+  if (el.taskEstSelect && el.customEstInput) {
+    el.taskEstSelect.addEventListener('change', () => {
+      const isCustom = el.taskEstSelect.value === '__CUSTOM__';
+      el.customEstInput.hidden = !isCustom;
+      el.customEstInput.required = isCustom;
+      if (isCustom) el.customEstInput.focus();
+    });
+  }
+
   // Tasks form & filters
   el.taskForm.addEventListener('submit', (e) => {
     e.preventDefault();
     const text = el.newTaskInput.value.trim();
     if (!text) return;
 
+    const tag = resolveTaskTag(el.taskTagSelect.value, el.customTagInput?.value);
+    const est = resolveTaskEstimate(el.taskEstSelect.value, el.customEstInput?.value);
+
     sfx.click();
     state.tasks.unshift({
       id: `q_${Date.now()}`,
       text,
-      tag: el.taskTagSelect.value,
-      est: Number(el.taskEstSelect.value) || 1,
+      tag,
+      est,
       donePomos: 0,
       completed: false,
       xpAwarded: false,
     });
     el.newTaskInput.value = '';
+    if (el.customTagInput && !el.customTagInput.hidden) {
+      el.customTagInput.value = '';
+    }
     saveAll();
     renderTasks();
   });
@@ -1093,6 +1352,154 @@ function setupListeners() {
 }
 
 /* =========================================================
+ * Pointer Drag-and-Drop for Pending Quests
+ * ======================================================= */
+function setupQuestDragAndDrop() {
+  if (!el.questList) return;
+
+  let activeDrag = null;
+
+  const clearDropMarker = () => {
+    el.questList.removeAttribute('data-drop');
+    el.questList.style.removeProperty('--drop-x');
+    el.questList.style.removeProperty('--drop-y');
+    el.questList.style.removeProperty('--drop-w');
+  };
+
+  const getPendingItems = () =>
+    Array.from(el.questList.querySelectorAll('.quest-item:not(.is-done)'));
+
+  const updateDropSpot = (clientY) => {
+    if (!activeDrag) return;
+    const pendingItems = getPendingItems();
+    if (pendingItems.length <= 1) {
+      clearDropMarker();
+      return;
+    }
+
+    const listRect = el.questList.getBoundingClientRect();
+    const clampedY = Math.min(listRect.bottom, Math.max(listRect.top, clientY));
+    const pointerInList = clampedY - listRect.top - el.questList.clientTop + el.questList.scrollTop;
+
+    let targetIndex = pendingItems.length;
+    for (let i = 0; i < pendingItems.length; i += 1) {
+      const item = pendingItems[i];
+      const midpoint = item.offsetTop + item.offsetHeight / 2;
+      if (pointerInList < midpoint) {
+        targetIndex = i;
+        break;
+      }
+    }
+
+    const sourceIndex = pendingItems.indexOf(activeDrag.item);
+    activeDrag.targetIndex = targetIndex > sourceIndex ? targetIndex - 1 : targetIndex;
+
+    // Skip no-op drop marker when dropping in own slot
+    if (targetIndex === sourceIndex || targetIndex === sourceIndex + 1) {
+      clearDropMarker();
+      return;
+    }
+
+    let markerY;
+    if (targetIndex < pendingItems.length) {
+      const refRect = pendingItems[targetIndex].getBoundingClientRect();
+      markerY = refRect.top - 4;
+    } else {
+      const lastRect = pendingItems[pendingItems.length - 1].getBoundingClientRect();
+      markerY = lastRect.bottom + 4;
+    }
+    markerY = Math.min(listRect.bottom, Math.max(listRect.top, markerY));
+
+    el.questList.setAttribute('data-drop', 'true');
+    el.questList.style.setProperty('--drop-x', `${listRect.left + 8}px`);
+    el.questList.style.setProperty('--drop-y', `${markerY}px`);
+    el.questList.style.setProperty('--drop-w', `${Math.max(0, listRect.width - 16)}px`);
+  };
+
+  const endDrag = (commit) => {
+    if (!activeDrag) return;
+    const { item, handle, pointerId, taskId, targetIndex } = activeDrag;
+    activeDrag = null;
+
+    document.documentElement.classList.remove('is-dragging-quest');
+    item.classList.remove('is-lifted');
+    item.style.removeProperty('translate');
+    clearDropMarker();
+
+    if (handle.hasPointerCapture(pointerId)) {
+      handle.releasePointerCapture(pointerId);
+    }
+
+    if (commit && typeof targetIndex === 'number') {
+      const res = moveTaskToIndex(taskId, targetIndex);
+      if (res.moved) {
+        sfx.click();
+        saveAll();
+        renderTasks();
+        const movedTask = state.tasks.find((tItem) => tItem.id === taskId);
+        if (movedTask) {
+          announceQuestMove(
+            t('movedToPosition', { title: movedTask.text, pos: res.newIndex + 1, total: res.pendingCount })
+          );
+        }
+      }
+    }
+  };
+
+  el.questList.addEventListener('pointerdown', (e) => {
+    if (e.button !== 0 || activeDrag) return;
+    const handle = e.target.closest('.quest-drag-handle');
+    if (!handle || handle.disabled) return;
+    const item = handle.closest('.quest-item');
+    if (!item || item.classList.contains('is-done')) return;
+
+    e.preventDefault();
+    handle.setPointerCapture(e.pointerId);
+    document.documentElement.classList.add('is-dragging-quest');
+    item.classList.add('is-lifted');
+
+    activeDrag = {
+      item,
+      handle,
+      pointerId: e.pointerId,
+      taskId: item.dataset.taskId,
+      startY: e.clientY,
+      targetIndex: null,
+    };
+  });
+
+  document.addEventListener('pointermove', (e) => {
+    if (!activeDrag || e.pointerId !== activeDrag.pointerId) return;
+    const dy = e.clientY - activeDrag.startY;
+    activeDrag.item.style.translate = `0 ${dy}px`;
+    updateDropSpot(e.clientY);
+  });
+
+  document.addEventListener('pointerup', (e) => {
+    if (!activeDrag || e.pointerId !== activeDrag.pointerId) return;
+    endDrag(true);
+  });
+
+  document.addEventListener('pointercancel', (e) => {
+    if (!activeDrag || e.pointerId !== activeDrag.pointerId) return;
+    endDrag(false);
+  });
+
+  el.questList.addEventListener('lostpointercapture', (e) => {
+    if (!activeDrag || e.pointerId !== activeDrag.pointerId) return;
+    endDrag(false);
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && activeDrag) {
+      e.preventDefault();
+      endDrag(false);
+      announceQuestMove(t('dragCancelled'));
+    }
+  });
+}
+
+/* =========================================================
  * Boot
  * ======================================================= */
 if (typeof document !== 'undefined') {
@@ -1103,4 +1510,5 @@ if (typeof document !== 'undefined') {
   applyLanguage();
   setupDialog();
   setupListeners();
+  setupQuestDragAndDrop();
 }
