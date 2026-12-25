@@ -96,35 +96,58 @@ const I18N = {
     manTabFeatures: 'FEATURES',
     manTabPricing: 'PRICING',
     manTabAbout: 'ABOUT',
-    manPanelKeys: `
-      <p class="man-heading">NAME</p>
-      <p class="man-indent">pomotimer — r/unixporn + 8-bit RPG HUD Pomodoro timer</p>
-      <p class="man-heading">KEYBINDINGS</p>
-      <table class="man-table">
-        <tbody>
-          <tr><td><kbd>Space</kbd></td><td>Start / Pause current timer</td></tr>
-          <tr><td><kbd>R</kbd></td><td>Reset current timer phase</td></tr>
-          <tr><td><kbd>N</kbd></td><td>Skip to next phase (Focus / Break)</td></tr>
-          <tr><td><kbd>/</kbd></td><td>Focus <code>$ task add</code> input</td></tr>
-          <tr><td><kbd>1</kbd> - <kbd>3</kbd></td><td>Switch mode (Pomodoro / Short / Long)</td></tr>
-        </tbody>
-      </table>`,
-    manPanelFeatures: `
-      <p class="man-heading">POMODORO ENGINE</p>
-      <p class="man-indent">Alternate deep focus blocks (25m default) with short breaks (5m) and long breaks (15m). Adjust durations inline or in <code>dotfiles.conf</code> with 8-bit chiptune alerts.</p>
-      <p class="man-heading">QUEST LOG (TO-DO LIST)</p>
-      <p class="man-indent">Manage tasks with tags, pomodoro estimates, and Active Quest targeting. Data is saved automatically in your browser (localStorage + cookies).</p>`,
-    manPanelPricing: `
-      <p class="man-heading">LICENSE &amp; PRICING</p>
-      <p class="man-indent"><strong class="c-green">FREE FOREVER (GPL / FOSS Spirit):</strong> 100% free, no hidden fees, no subscriptions, and zero distractions. Pure Arch Linux productivity.</p>`,
-    manPanelAbout: `
-      <p class="man-heading">POMODORO TECHNIQUE</p>
-      <p class="man-indent">Created by Francesco Cirillo in the late 1980s, it breaks work into 25-minute intervals separated by short breaks to maintain focus, avoid burnout, and beat procrastination. Take a long break every 4 cycles.</p>`,
+    manKeysNameHeading: 'NAME',
+    manKeysNameBody: 'pomotimer — r/unixporn + 8-bit RPG HUD Pomodoro timer',
+    manKeysBindingsHeading: 'KEYBINDINGS',
+    manKeySpaceDesc: 'Start / Pause current timer',
+    manKeyRDesc: 'Reset current timer phase',
+    manKeyNDesc: 'Skip to next phase (Focus / Break)',
+    manKeySlashPrefix: 'Focus',
+    manKeySlashSuffix: 'input',
+    manKeyDigitsDesc: 'Switch mode (Pomodoro / Short / Long)',
+    manFeatEngineHeading: 'POMODORO ENGINE',
+    manFeatEnginePrefix:
+      'Alternate deep focus blocks (25m default) with short breaks (5m) and long breaks (15m). Adjust durations inline or in',
+    manFeatEngineSuffix: 'with 8-bit chiptune alerts.',
+    manFeatQuestHeading: 'QUEST LOG (TO-DO LIST)',
+    manFeatQuestBody:
+      'Manage tasks with tags, pomodoro estimates, and Active Quest targeting. Data is saved automatically in your browser (localStorage) or synced to your account.',
+    manPricingHeading: 'LICENSE & PRICING',
+    manPricingStrong: 'FREE FOREVER (GPL / FOSS Spirit):',
+    manPricingBody:
+      '100% free, no hidden fees, no subscriptions, and zero distractions. Pure Arch Linux productivity.',
+    manAboutHeading: 'POMODORO TECHNIQUE',
+    manAboutBody:
+      'Created by Francesco Cirillo in the late 1980s, it breaks work into 25-minute intervals separated by short breaks to maintain focus, avoid burnout, and beat procrastination. Take a long break every 4 cycles.',
     closeSettingsAria: 'Close settings',
     confComment: '# Edit PomoTimer environment variables',
     cfgLangLabel: 'LOCALE_LANG =',
     btnCancel: '[ESC: CANCEL]',
     btnSave: '[💾 :wq SAVE]',
+    authBtnTitle: 'Sign in or sync progress',
+    authBtnGuest: '[👤 LOGIN]',
+    closeAuthAria: 'Close account dialog',
+    authTabsAria: 'Authentication options',
+    authTabLogin: 'SIGN IN',
+    authTabRegister: 'CREATE ACCOUNT',
+    authNameLabel: 'DISPLAY NAME',
+    authEmailLabel: 'EMAIL',
+    authPasswordLabel: 'PASSWORD',
+    authShowPw: '[SHOW]',
+    authHidePw: '[HIDE]',
+    authPwHint: 'Minimum 8 characters. Paste and password managers are supported.',
+    authSignInBtn: '[▶ SIGN IN]',
+    authRegisterBtn: '[+ CREATE ACCOUNT]',
+    authSignedInAs: 'SIGNED IN AS:',
+    authSyncLabel: 'CLOUD SYNC:',
+    authSynced: 'SYNCED',
+    authSyncing: 'SYNCING...',
+    authSyncError: 'OFFLINE / ERROR',
+    authImportBtn: '[⬆ IMPORT LOCAL]',
+    authLogoutBtn: '[⏻ LOGOUT]',
+    authLogoutWarn: 'Signed out locally, but the server session could not be revoked.',
+    authImportDone: 'Local guest progress and tasks merged to your account.',
+    authNetworkError: 'Could not reach the authentication server.',
   },
   pt: {
     wsNavAria: 'Workspaces do WM',
@@ -197,35 +220,58 @@ const I18N = {
     manTabFeatures: 'RECURSOS',
     manTabPricing: 'PREÇO',
     manTabAbout: 'SOBRE',
-    manPanelKeys: `
-      <p class="man-heading">NOME</p>
-      <p class="man-indent">pomotimer — cronômetro Pomodoro r/unixporn + 8-bit RPG HUD</p>
-      <p class="man-heading">ATALHOS</p>
-      <table class="man-table">
-        <tbody>
-          <tr><td><kbd>Space</kbd></td><td>Iniciar / Pausar timer atual</td></tr>
-          <tr><td><kbd>R</kbd></td><td>Resetar fase do cronômetro</td></tr>
-          <tr><td><kbd>N</kbd></td><td>Avançar para próxima fase (Foco / Pausa)</td></tr>
-          <tr><td><kbd>/</kbd></td><td>Focar campo <code>$ task add</code></td></tr>
-          <tr><td><kbd>1</kbd> - <kbd>3</kbd></td><td>Alternar modo (Pomodoro / Curta / Longa)</td></tr>
-        </tbody>
-      </table>`,
-    manPanelFeatures: `
-      <p class="man-heading">MOTOR POMODORO</p>
-      <p class="man-indent">Alterne blocos de foco intenso (padrão 25m) com pausas curtas (5m) e longas (15m). Ajuste durações inline ou em <code>dotfiles.conf</code> com alertas 8-bit chiptune.</p>
-      <p class="man-heading">QUEST LOG (LISTA DE TAREFAS)</p>
-      <p class="man-indent">Gerencie tarefas com tags, estimativa de pomodoros e seleção de Quest Ativa. Seus dados são salvos automaticamente no navegador (localStorage + cookies).</p>`,
-    manPanelPricing: `
-      <p class="man-heading">LICENÇA &amp; PREÇO</p>
-      <p class="man-indent"><strong class="c-green">GRÁTIS PARA SEMPRE (Espírito GPL / FOSS):</strong> 100% gratuito, sem taxas ocultas, sem assinaturas e sem distrações. Produtividade pura no estilo Arch Linux.</p>`,
-    manPanelAbout: `
-      <p class="man-heading">TÉCNICA POMODORO</p>
-      <p class="man-indent">Criada por Francesco Cirillo no final dos anos 80, divide o trabalho em intervalos de 25 minutos separados por pausas curtas para manter o foco, evitar burnout e vencer a procrastinação. A cada 4 ciclos, faça uma pausa longa.</p>`,
+    manKeysNameHeading: 'NOME',
+    manKeysNameBody: 'pomotimer — cronômetro Pomodoro r/unixporn + 8-bit RPG HUD',
+    manKeysBindingsHeading: 'ATALHOS',
+    manKeySpaceDesc: 'Iniciar / Pausar timer atual',
+    manKeyRDesc: 'Resetar fase do cronômetro',
+    manKeyNDesc: 'Avançar para próxima fase (Foco / Pausa)',
+    manKeySlashPrefix: 'Focar campo',
+    manKeySlashSuffix: '',
+    manKeyDigitsDesc: 'Alternar modo (Pomodoro / Curta / Longa)',
+    manFeatEngineHeading: 'MOTOR POMODORO',
+    manFeatEnginePrefix:
+      'Alterne blocos de foco intenso (padrão 25m) com pausas curtas (5m) e longas (15m). Ajuste durações inline ou em',
+    manFeatEngineSuffix: 'com alertas 8-bit chiptune.',
+    manFeatQuestHeading: 'QUEST LOG (LISTA DE TAREFAS)',
+    manFeatQuestBody:
+      'Gerencie tarefas com tags, estimativa de pomodoros e seleção de Quest Ativa. Seus dados são salvos automaticamente no navegador (localStorage) ou sincronizados na sua conta.',
+    manPricingHeading: 'LICENÇA & PREÇO',
+    manPricingStrong: 'GRÁTIS PARA SEMPRE (Espírito GPL / FOSS):',
+    manPricingBody:
+      '100% gratuito, sem taxas ocultas, sem assinaturas e sem distrações. Produtividade pura no estilo Arch Linux.',
+    manAboutHeading: 'TÉCNICA POMODORO',
+    manAboutBody:
+      'Criada por Francesco Cirillo no final dos anos 80, divide o trabalho em intervalos de 25 minutos separados por pausas curtas para manter o foco, evitar burnout e vencer a procrastinação. A cada 4 ciclos, faça uma pausa longa.',
     closeSettingsAria: 'Fechar configurações',
     confComment: '# Edite as variáveis de ambiente do PomoTimer',
     cfgLangLabel: 'LOCALE_LANG =',
     btnCancel: '[ESC: CANCELAR]',
     btnSave: '[💾 :wq SALVAR]',
+    authBtnTitle: 'Entrar ou sincronizar progresso',
+    authBtnGuest: '[👤 ENTRAR]',
+    closeAuthAria: 'Fechar janela da conta',
+    authTabsAria: 'Opções de autenticação',
+    authTabLogin: 'ENTRAR',
+    authTabRegister: 'CRIAR CONTA',
+    authNameLabel: 'NOME DE EXIBIÇÃO',
+    authEmailLabel: 'EMAIL',
+    authPasswordLabel: 'SENHA',
+    authShowPw: '[VER]',
+    authHidePw: '[OCULTAR]',
+    authPwHint: 'Mínimo de 8 caracteres. Colar senha e gerenciadores são suportados.',
+    authSignInBtn: '[▶ ENTRAR]',
+    authRegisterBtn: '[+ CRIAR CONTA]',
+    authSignedInAs: 'CONECTADO COMO:',
+    authSyncLabel: 'SYNC NUVEM:',
+    authSynced: 'SINCRONIZADO',
+    authSyncing: 'SINCRONIZANDO...',
+    authSyncError: 'OFFLINE / ERRO',
+    authImportBtn: '[⬆ IMPORTAR LOCAL]',
+    authLogoutBtn: '[⏻ SAIR]',
+    authLogoutWarn: 'Sessão encerrada localmente, mas não foi possível revogar no servidor.',
+    authImportDone: 'Progresso e tarefas locais importados para sua conta.',
+    authNetworkError: 'Não foi possível conectar ao servidor de autenticação.',
   },
 };
 
@@ -280,6 +326,8 @@ const state = {
   activeQuestId: null,
   taskFilter: 'all',
   tasks: [],
+  user: null,
+  isHydratedFromCloud: false,
 };
 
 function t(key, vars = {}) {
@@ -304,6 +352,26 @@ const el =
         toggleCrtBtn: document.getElementById('toggleCrtBtn'),
         toggleThemeBtn: document.getElementById('toggleThemeBtn'),
         toggleLangBtn: document.getElementById('toggleLangBtn'),
+        authBtn: document.getElementById('authBtn'),
+        authDialog: document.getElementById('auth-dialog'),
+        authFeedback: document.getElementById('authFeedback'),
+        authGuestPanel: document.getElementById('authGuestPanel'),
+        authAccountPanel: document.getElementById('authAccountPanel'),
+        authTabs: document.querySelectorAll('.auth-tab'),
+        loginForm: document.getElementById('loginForm'),
+        loginEmail: document.getElementById('loginEmail'),
+        loginPassword: document.getElementById('loginPassword'),
+        loginSubmitBtn: document.getElementById('loginSubmitBtn'),
+        registerForm: document.getElementById('registerForm'),
+        regName: document.getElementById('regName'),
+        regEmail: document.getElementById('regEmail'),
+        regPassword: document.getElementById('regPassword'),
+        registerSubmitBtn: document.getElementById('registerSubmitBtn'),
+        accountName: document.getElementById('accountName'),
+        accountEmail: document.getElementById('accountEmail'),
+        accountSyncStatus: document.getElementById('accountSyncStatus'),
+        importLocalBtn: document.getElementById('importLocalBtn'),
+        logoutBtn: document.getElementById('logoutBtn'),
         openSettingsBtn: document.getElementById('openSettingsBtn'),
         dialog: document.getElementById('dotfiles-dialog'),
         dotfilesForm: document.getElementById('dotfilesForm'),
@@ -417,28 +485,50 @@ const sfx = {
 };
 
 /* =========================================================
- * Persistence (localStorage + Cookie parity)
+ * Persistence (guest-only localStorage + legacy cookie cleanup)
  * ======================================================= */
-function saveAll() {
-  try {
-    const persistedState = {
-      config: state.config,
-      completedPomos: state.completedPomos,
-      focusMinutesTotal: state.focusMinutesTotal,
-      streak: state.streak,
-      xp: state.xp,
-      level: state.level,
-      cycle: state.cycle,
-      activeQuestId: state.activeQuestId,
-    };
-    localStorage.setItem(STORAGE_KEYS.STATE, JSON.stringify(persistedState));
-    localStorage.setItem(STORAGE_KEYS.TASKS, JSON.stringify(state.tasks));
+function clampInt(val, min, max, fallback) {
+  const num = Number.parseInt(val, 10);
+  if (!Number.isFinite(num)) return fallback;
+  return Math.min(max, Math.max(min, num));
+}
 
-    // Parity with original PomoTimer cookie storage
-    const expires = new Date(Date.now() + 360 * 24 * 60 * 60 * 1000).toUTCString();
-    document.cookie = `tasks=${encodeURIComponent(JSON.stringify(state.tasks))};expires=${expires};path=/;SameSite=Lax`;
+function clampNonNegInt(val, fallback = 0) {
+  const num = Number.parseInt(val, 10);
+  if (!Number.isFinite(num)) return fallback;
+  return Math.max(0, num);
+}
+
+function expireLegacyTasksCookie() {
+  try {
+    const secure =
+      typeof window !== 'undefined' && window.location?.protocol === 'https:' ? ';Secure' : '';
+    document.cookie = `tasks=;Max-Age=0;path=/;SameSite=Lax${secure}`;
   } catch {
-    // Ignore storage quota errors
+    // Ignore cookie errors in restricted contexts
+  }
+}
+
+function saveAll({ skipCloudSync = false } = {}) {
+  if (!state.user) {
+    try {
+      const persistedState = {
+        config: state.config,
+        completedPomos: state.completedPomos,
+        focusMinutesTotal: state.focusMinutesTotal,
+        streak: state.streak,
+        xp: state.xp,
+        level: state.level,
+        cycle: state.cycle,
+        activeQuestId: state.activeQuestId,
+      };
+      localStorage.setItem(STORAGE_KEYS.STATE, JSON.stringify(persistedState));
+      localStorage.setItem(STORAGE_KEYS.TASKS, JSON.stringify(state.tasks));
+    } catch {
+      // Ignore storage quota errors
+    }
+  } else if (!skipCloudSync) {
+    scheduleCloudSync();
   }
 }
 
@@ -458,12 +548,12 @@ function loadAll() {
         ...(parsed.config || {}),
         lang: hasStoredLang ? normalizeLang(parsed.config.lang) : detectedLang,
       };
-      state.completedPomos = parsed.completedPomos || 0;
-      state.focusMinutesTotal = parsed.focusMinutesTotal || 0;
-      state.streak = parsed.streak || 0;
-      state.xp = parsed.xp || 0;
-      state.level = parsed.level || 1;
-      state.cycle = parsed.cycle || 1;
+      state.completedPomos = clampNonNegInt(parsed.completedPomos, 0);
+      state.focusMinutesTotal = clampNonNegInt(parsed.focusMinutesTotal, 0);
+      state.streak = clampNonNegInt(parsed.streak, 0);
+      state.xp = clampInt(parsed.xp, 0, 99, 0);
+      state.level = Math.max(1, clampNonNegInt(parsed.level, 1));
+      state.cycle = clampInt(parsed.cycle, 1, 4, 1);
       state.activeQuestId = parsed.activeQuestId || null;
     } else {
       state.config.lang = detectedLang;
@@ -519,8 +609,9 @@ function applyLanguage() {
     node.textContent = t(node.dataset.i18n);
   });
 
-  document.querySelectorAll('[data-i18n-html]').forEach((node) => {
-    node.innerHTML = t(node.dataset.i18nHtml);
+  document.querySelectorAll('[data-toggle-pw]').forEach((btn) => {
+    const revealed = btn.getAttribute('aria-pressed') === 'true';
+    btn.textContent = revealed ? t('authHidePw') : t('authShowPw');
   });
 
   document.querySelectorAll('[data-i18n-placeholder]').forEach((node) => {
@@ -753,7 +844,9 @@ function announceQuestMove(message) {
 
 function restoreQuestFocus(taskId, preferredSelector) {
   if (!el.questList) return;
-  const item = el.questList.querySelector(`.quest-item[data-task-id="${taskId}"]`);
+  const item = Array.from(el.questList.children).find(
+    (node) => node.dataset?.taskId === String(taskId)
+  );
   if (!item) return;
   item.scrollIntoView({ block: 'nearest', inline: 'nearest' });
 
@@ -1271,7 +1364,10 @@ function setupListeners() {
 
     sfx.click();
     state.tasks.unshift({
-      id: `q_${Date.now()}`,
+      id:
+        typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function'
+          ? `q_${crypto.randomUUID()}`
+          : `q_${Date.now()}`,
       text,
       tag,
       est,
@@ -1326,7 +1422,13 @@ function setupListeners() {
   // Vim / WM Keyboard Shortcuts
   document.addEventListener('keydown', (e) => {
     const tag = document.activeElement?.tagName;
-    if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || el.dialog.open) {
+    if (
+      tag === 'INPUT' ||
+      tag === 'TEXTAREA' ||
+      tag === 'SELECT' ||
+      el.dialog?.open ||
+      el.authDialog?.open
+    ) {
       return;
     }
 
@@ -1500,15 +1602,484 @@ function setupQuestDragAndDrop() {
 }
 
 /* =========================================================
+ * Auth & PostgreSQL Cloud Sync
+ * ======================================================= */
+let cloudSyncTimer = null;
+let authBusy = false;
+
+function setAuthBusy(busy) {
+  authBusy = busy;
+  if (el.loginSubmitBtn) el.loginSubmitBtn.disabled = busy;
+  if (el.registerSubmitBtn) el.registerSubmitBtn.disabled = busy;
+  if (el.importLocalBtn) el.importLocalBtn.disabled = busy;
+  if (el.logoutBtn) el.logoutBtn.disabled = busy;
+}
+
+function resetAuthForms({ clearIdentity = false } = {}) {
+  if (el.loginPassword) {
+    el.loginPassword.value = '';
+    el.loginPassword.type = 'password';
+  }
+  if (el.regPassword) {
+    el.regPassword.value = '';
+    el.regPassword.type = 'password';
+  }
+  if (clearIdentity) {
+    if (el.loginEmail) el.loginEmail.value = '';
+    if (el.regEmail) el.regEmail.value = '';
+    if (el.regName) el.regName.value = '';
+  }
+  el.authDialog?.querySelectorAll('[data-toggle-pw]').forEach((btn) => {
+    btn.setAttribute('aria-pressed', 'false');
+    btn.textContent = t('authShowPw');
+  });
+}
+
+function resetToGuestState() {
+  stopTimerInterval();
+  state.isRunning = false;
+  clearTimeout(cloudSyncTimer);
+  state.user = null;
+  state.isHydratedFromCloud = false;
+
+  const currentLang = normalizeLang(state.config.lang);
+  state.completedPomos = 0;
+  state.focusMinutesTotal = 0;
+  state.streak = 0;
+  state.xp = 0;
+  state.level = 1;
+  state.cycle = 1;
+  state.activeQuestId = null;
+  state.config = { ...DEFAULT_CONFIG, lang: currentLang };
+  state.tasks = buildDefaultTasks(currentLang);
+
+  loadAll();
+  expireLegacyTasksCookie();
+  resetAuthForms({ clearIdentity: true });
+  applyVisualConfig();
+  setMode('focus', false);
+  applyLanguage();
+  renderAuthUi();
+}
+
+async function apiFetch(url, options = {}) {
+  const headers = {
+    'X-Requested-With': 'PomoArch',
+    ...(options.body ? { 'Content-Type': 'application/json' } : {}),
+    ...(options.headers || {}),
+  };
+  return fetch(url, {
+    credentials: 'same-origin',
+    ...options,
+    headers,
+  });
+}
+
+function getSerializableProgress() {
+  return {
+    completedPomos: state.completedPomos,
+    focusMinutesTotal: state.focusMinutesTotal,
+    streak: state.streak,
+    xp: state.xp,
+    level: state.level,
+    cycle: state.cycle,
+    activeQuestId: state.activeQuestId,
+    config: state.config,
+  };
+}
+
+function setSyncStatus(key, isError = false) {
+  if (!el.accountSyncStatus) return;
+  el.accountSyncStatus.textContent = t(key);
+  el.accountSyncStatus.classList.toggle('c-green', !isError);
+}
+
+function showAuthFeedback(message, isSuccess = false) {
+  if (!el.authFeedback) return;
+  if (!message) {
+    el.authFeedback.hidden = true;
+    el.authFeedback.textContent = '';
+    el.authFeedback.classList.remove('is-success');
+    return;
+  }
+  el.authFeedback.hidden = false;
+  el.authFeedback.textContent = message;
+  el.authFeedback.classList.toggle('is-success', isSuccess);
+}
+
+function renderAuthUi() {
+  if (!el.authBtn || !el.authGuestPanel || !el.authAccountPanel) return;
+
+  if (state.user) {
+    const shortName = String(state.user.displayName || state.user.email).slice(0, 14);
+    el.authBtn.textContent = `[👤 ${shortName}]`;
+    el.authBtn.classList.add('is-signed-in');
+    el.authGuestPanel.hidden = true;
+    el.authAccountPanel.hidden = false;
+    el.accountName.textContent = state.user.displayName;
+    el.accountEmail.textContent = state.user.email;
+  } else {
+    el.authBtn.textContent = t('authBtnGuest');
+    el.authBtn.classList.remove('is-signed-in');
+    el.authGuestPanel.hidden = false;
+    el.authAccountPanel.hidden = true;
+  }
+}
+
+function hydrateStateFromCloud(data) {
+  if (!data) return;
+  if (data.progress) {
+    state.completedPomos = clampNonNegInt(data.progress.completedPomos, state.completedPomos);
+    state.focusMinutesTotal = clampNonNegInt(
+      data.progress.focusMinutesTotal,
+      state.focusMinutesTotal
+    );
+    state.streak = clampNonNegInt(data.progress.streak, state.streak);
+    state.xp = clampInt(data.progress.xp, 0, 99, state.xp);
+    state.level = Math.max(1, clampNonNegInt(data.progress.level, state.level));
+    state.cycle = clampInt(data.progress.cycle, 1, 4, state.cycle);
+    state.activeQuestId = data.progress.activeQuestId ?? null;
+    if (data.progress.config && typeof data.progress.config === 'object') {
+      state.config = {
+        ...DEFAULT_CONFIG,
+        ...state.config,
+        ...data.progress.config,
+        lang: normalizeLang(data.progress.config.lang || state.config.lang),
+      };
+    }
+  }
+  if (Array.isArray(data.tasks)) {
+    const pending = data.tasks.filter((task) => !task.completed);
+    const completed = data.tasks.filter((task) => task.completed);
+    state.tasks = [...pending, ...completed];
+  }
+  state.isHydratedFromCloud = true;
+  applyVisualConfig();
+  if (!state.isRunning) {
+    setMode(state.mode, false);
+  }
+  applyLanguage();
+}
+
+function scheduleCloudSync() {
+  if (!state.user) return;
+  clearTimeout(cloudSyncTimer);
+  setSyncStatus('authSyncing');
+  cloudSyncTimer = setTimeout(() => {
+    syncStateToServer();
+  }, 500);
+}
+
+async function syncStateToServer() {
+  if (!state.user) return;
+  try {
+    const res = await apiFetch('/api/state', {
+      method: 'PUT',
+      body: JSON.stringify({
+        progress: getSerializableProgress(),
+        tasks: state.tasks,
+      }),
+    });
+    if (res.status === 401) {
+      resetToGuestState();
+      return;
+    }
+    setSyncStatus(res.ok ? 'authSynced' : 'authSyncError', !res.ok);
+  } catch {
+    setSyncStatus('authSyncError', true);
+  }
+}
+
+async function fetchCloudState() {
+  if (!state.user) return;
+  try {
+    const res = await apiFetch('/api/state', { method: 'GET' });
+    if (res.status === 401) {
+      resetToGuestState();
+      return;
+    }
+    if (res.ok) {
+      const data = await res.json();
+      hydrateStateFromCloud(data);
+      setSyncStatus('authSynced');
+    } else {
+      setSyncStatus('authSyncError', true);
+    }
+  } catch {
+    setSyncStatus('authSyncError', true);
+  }
+}
+
+async function checkAuthSession() {
+  if (typeof fetch !== 'function' || window.location.protocol === 'file:') {
+    renderAuthUi();
+    return;
+  }
+  try {
+    const res = await apiFetch('/api/auth/me', { method: 'GET' });
+    if (!res.ok) {
+      renderAuthUi();
+      return;
+    }
+    const data = await res.json();
+    if (data.authenticated && data.user) {
+      state.user = data.user;
+      renderAuthUi();
+      await fetchCloudState();
+    } else {
+      state.user = null;
+      renderAuthUi();
+    }
+  } catch {
+    // Graceful guest/offline fallback when backend is unavailable
+    state.user = null;
+    renderAuthUi();
+  }
+}
+
+function setupAuthDialog() {
+  if (!el.authDialog || !el.authBtn) return;
+
+  if (!('commandForElement' in HTMLButtonElement.prototype)) {
+    el.authBtn.addEventListener('click', () => {
+      showAuthFeedback('');
+      renderAuthUi();
+      el.authDialog.showModal();
+    });
+  } else {
+    el.authBtn.addEventListener('click', () => {
+      showAuthFeedback('');
+      renderAuthUi();
+    });
+  }
+
+  if (!('closedBy' in HTMLDialogElement.prototype)) {
+    const isOutside = (e, dialog) => {
+      const r = dialog.getBoundingClientRect();
+      return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+    };
+    let pressedOutside = false;
+    el.authDialog.addEventListener('pointerdown', (e) => {
+      pressedOutside = isOutside(e, el.authDialog);
+    });
+    el.authDialog.addEventListener('pointerup', (e) => {
+      if (pressedOutside && isOutside(e, el.authDialog)) {
+        el.authDialog.close('cancel');
+      }
+    });
+  }
+
+  el.authDialog.addEventListener('close', () => {
+    el.authDialog.returnValue = '';
+    showAuthFeedback('');
+    resetAuthForms();
+  });
+
+  // Tab switching
+  el.authTabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      sfx.click();
+      showAuthFeedback('');
+      resetAuthForms();
+      const mode = tab.dataset.authTab;
+      el.authTabs.forEach((tBtn) => {
+        const active = tBtn === tab;
+        tBtn.classList.toggle('is-active', active);
+        tBtn.setAttribute('aria-selected', String(active));
+      });
+      el.loginForm.hidden = mode !== 'login';
+      el.registerForm.hidden = mode !== 'register';
+    });
+  });
+
+  // Show/hide password toggles
+  el.authDialog.querySelectorAll('[data-toggle-pw]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const input = document.getElementById(btn.dataset.togglePw);
+      if (!input) return;
+      const reveal = input.type === 'password';
+      input.type = reveal ? 'text' : 'password';
+      btn.setAttribute('aria-pressed', String(reveal));
+      btn.textContent = reveal ? t('authHidePw') : t('authShowPw');
+    });
+  });
+
+  // Sign In submit
+  el.loginForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (authBusy) return;
+    setAuthBusy(true);
+    showAuthFeedback('');
+    try {
+      const res = await apiFetch('/api/auth/login', {
+        method: 'POST',
+        body: JSON.stringify({
+          email: el.loginEmail.value.trim(),
+          password: el.loginPassword.value,
+        }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        showAuthFeedback(data.error || t('authNetworkError'));
+        return;
+      }
+      resetAuthForms();
+      state.user = data.user;
+      sfx.questDone();
+      renderAuthUi();
+      await fetchCloudState();
+    } catch {
+      showAuthFeedback(t('authNetworkError'));
+    } finally {
+      setAuthBusy(false);
+    }
+  });
+
+  // Register submit
+  el.registerForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (authBusy) return;
+    setAuthBusy(true);
+    showAuthFeedback('');
+    const hadCloudData = state.isHydratedFromCloud;
+    try {
+      const res = await apiFetch('/api/auth/register', {
+        method: 'POST',
+        body: JSON.stringify({
+          displayName: el.regName.value.trim(),
+          email: el.regEmail.value.trim(),
+          password: el.regPassword.value,
+        }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        showAuthFeedback(data.error || t('authNetworkError'));
+        return;
+      }
+      resetAuthForms();
+      state.user = data.user;
+      sfx.questDone();
+      renderAuthUi();
+      if (!hadCloudData) {
+        await syncStateToServer();
+      } else {
+        await fetchCloudState();
+      }
+    } catch {
+      showAuthFeedback(t('authNetworkError'));
+    } finally {
+      setAuthBusy(false);
+    }
+  });
+
+  function readGuestLocalStateForImport() {
+    let parsedState = null;
+    let parsedTasks = null;
+    try {
+      const rawState = localStorage.getItem(STORAGE_KEYS.STATE);
+      if (rawState) parsedState = JSON.parse(rawState);
+    } catch {
+      parsedState = null;
+    }
+    try {
+      const rawTasks = localStorage.getItem(STORAGE_KEYS.TASKS);
+      if (rawTasks) parsedTasks = JSON.parse(rawTasks);
+    } catch {
+      parsedTasks = null;
+    }
+
+    const level = Math.max(1, clampNonNegInt(parsedState?.level, 1));
+    const xp = clampInt(parsedState?.xp, 0, 99, 0);
+    const guestProgress = {
+      completedPomos: clampNonNegInt(parsedState?.completedPomos, 0),
+      focusMinutesTotal: clampNonNegInt(parsedState?.focusMinutesTotal, 0),
+      streak: clampNonNegInt(parsedState?.streak, 0),
+      xp,
+      level,
+      cycle: clampInt(parsedState?.cycle, 1, 4, 1),
+      activeQuestId: parsedState?.activeQuestId || null,
+      config:
+        parsedState?.config && typeof parsedState.config === 'object'
+          ? {
+              ...DEFAULT_CONFIG,
+              ...parsedState.config,
+              lang: normalizeLang(parsedState.config.lang),
+            }
+          : { ...DEFAULT_CONFIG, lang: normalizeLang(state.config.lang) },
+    };
+
+    const guestTasks = Array.isArray(parsedTasks) ? parsedTasks : [];
+    return { progress: guestProgress, tasks: guestTasks };
+  }
+
+  // Import local guest progress/tasks
+  el.importLocalBtn.addEventListener('click', async () => {
+    if (authBusy) return;
+    setAuthBusy(true);
+    showAuthFeedback('');
+    try {
+      const guestPayload = readGuestLocalStateForImport();
+      const res = await apiFetch('/api/state/import', {
+        method: 'POST',
+        body: JSON.stringify(guestPayload),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (res.status === 401) {
+        resetToGuestState();
+        return;
+      }
+      if (!res.ok) {
+        showAuthFeedback(data.error || t('authNetworkError'));
+        return;
+      }
+      hydrateStateFromCloud(data);
+      setSyncStatus('authSynced');
+      showAuthFeedback(t('authImportDone'), true);
+      sfx.questDone();
+    } catch {
+      showAuthFeedback(t('authNetworkError'));
+    } finally {
+      setAuthBusy(false);
+    }
+  });
+
+  // Logout
+  el.logoutBtn.addEventListener('click', async () => {
+    if (authBusy) return;
+    setAuthBusy(true);
+    showAuthFeedback('');
+    let logoutFailed = false;
+    try {
+      const res = await apiFetch('/api/auth/logout', { method: 'POST' });
+      if (!res.ok) {
+        logoutFailed = true;
+      }
+    } catch {
+      logoutFailed = true;
+    } finally {
+      resetToGuestState();
+      if (logoutFailed) {
+        showAuthFeedback(t('authLogoutWarn'));
+      }
+      sfx.click();
+      setAuthBusy(false);
+    }
+  });
+}
+
+/* =========================================================
  * Boot
  * ======================================================= */
 if (typeof document !== 'undefined') {
+  expireLegacyTasksCookie();
   loadAll();
   initHpSegments();
   applyVisualConfig();
   setMode('focus', false);
   applyLanguage();
   setupDialog();
+  setupAuthDialog();
   setupListeners();
   setupQuestDragAndDrop();
+  checkAuthSession();
 }

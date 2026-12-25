@@ -1,3 +1,53 @@
+/* Self-hosted WOFF2 fonts (eliminates third-party Google Fonts requests) */
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('fonts/jetbrains-mono-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('fonts/jetbrains-mono-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Press Start 2P';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('fonts/press-start-2p-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Press Start 2P';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('fonts/press-start-2p-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'VT323';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('fonts/vt323-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'VT323';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('fonts/vt323-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
 :root {
   color-scheme: dark light;
 
@@ -594,6 +644,7 @@ body.crt-enabled .crt-overlay {
 }
 
 .xp-fill {
+  width: 0%;
   height: 100%;
   background: var(--neon-purple);
 }
@@ -923,6 +974,14 @@ html.is-dragging-quest * {
   height: 12px;
   display: inline-block;
 }
+.ansi-0 { background: #45475a; }
+.ansi-1 { background: #f38ba8; }
+.ansi-2 { background: #a6e3a1; }
+.ansi-3 { background: #f9e2af; }
+.ansi-4 { background: #1793d1; }
+.ansi-5 { background: #cba6f7; }
+.ansi-6 { background: #89dceb; }
+.ansi-7 { background: #cdd6f4; }
 
 /* Man Page Window */
 .man-tabs {
@@ -1178,4 +1237,141 @@ dialog::backdrop {
 .dev-link:hover {
   color: var(--neon-green);
   border-bottom-color: var(--neon-green);
+}
+
+/* Auth Button & Dialog */
+.wb-auth {
+  border-color: var(--neon-green);
+  color: var(--neon-green);
+}
+
+.wb-auth.is-signed-in {
+  background: var(--bg-base);
+  border-color: var(--arch-cyan-bright);
+  color: var(--arch-cyan-bright);
+}
+
+.auth-tabs {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.auth-tab {
+  background: var(--bg-mantle);
+  color: var(--text-muted);
+  border: 2px solid var(--border-muted);
+  font-family: var(--font-pixel);
+  font-size: 9px;
+  padding: 9px 8px;
+  cursor: pointer;
+}
+
+.auth-tab.is-active {
+  border-color: var(--arch-cyan-bright);
+  color: var(--arch-cyan-bright);
+  background: var(--bg-surface);
+}
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.auth-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.auth-field input {
+  width: 100%;
+  background: var(--bg-crust);
+  color: var(--text-main);
+  border: 2px solid var(--border-muted);
+  padding: 8px 10px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+}
+
+.auth-field input:focus {
+  border-color: var(--arch-cyan-bright);
+  outline: none;
+}
+
+.password-row {
+  display: flex;
+  gap: 6px;
+}
+
+.password-row input {
+  flex: 1;
+}
+
+.pw-toggle-btn {
+  background: var(--bg-surface);
+  color: var(--text-main);
+  border: 2px solid var(--border-muted);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 0 8px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.pw-toggle-btn:hover {
+  border-color: var(--arch-cyan);
+  color: var(--arch-cyan-bright);
+}
+
+.auth-hint {
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--text-muted);
+}
+
+.auth-feedback {
+  background: var(--bg-crust);
+  border: 2px solid var(--neon-red);
+  color: var(--neon-red);
+  padding: 8px 10px;
+  font-size: 12px;
+  margin-bottom: 12px;
+}
+
+.auth-feedback.is-success {
+  border-color: var(--neon-green);
+  color: var(--neon-green);
+}
+
+.account-card {
+  background: var(--bg-crust);
+  border: 2px solid var(--border-muted);
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 14px;
+  font-size: 12px;
+}
+
+.account-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.account-key {
+  color: var(--text-muted);
+  font-weight: 700;
+}
+
+.account-actions {
+  flex-wrap: wrap;
 }
