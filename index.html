@@ -5,9 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="color-scheme" content="dark light">
     <title>arch@pomotimer :: ~ [HyprPomo 8-Bit]</title>
-    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg?v=20261225-3">
 
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="styles.css?v=20261225-3">
 </head>
 <body class="crt-enabled">
     <!-- CRT Scanline Overlay -->
@@ -474,14 +474,19 @@
                 <div id="authFeedback" class="auth-feedback" role="alert" hidden></div>
 
                 <!-- Guest View (Sign In / Create Account) -->
-                <div id="authGuestPanel">
+                <div id="authGuestPanel" data-auth-mode="login">
                     <div class="auth-tabs" role="tablist" aria-label="Authentication options" data-i18n-aria="authTabsAria">
-                        <button type="button" class="auth-tab is-active" role="tab" aria-selected="true" id="authTabLogin" data-auth-tab="login" data-i18n="authTabLogin">
-                            SIGN IN
+                        <button type="button" class="auth-tab auth-tab-login is-active" role="tab" aria-selected="true" id="authTabLogin" data-auth-tab="login" data-i18n="authTabLogin">
+                            ▶ SIGN IN
                         </button>
-                        <button type="button" class="auth-tab" role="tab" aria-selected="false" id="authTabRegister" data-auth-tab="register" data-i18n="authTabRegister">
-                            CREATE ACCOUNT
+                        <button type="button" class="auth-tab auth-tab-register" role="tab" aria-selected="false" id="authTabRegister" data-auth-tab="register" data-i18n="authTabRegister">
+                            + CREATE ACCOUNT
                         </button>
+                    </div>
+
+                    <div class="auth-mode-banner" id="authModeBanner" aria-live="polite">
+                        <div class="auth-mode-title" id="authModeTitle" data-i18n="authModeLoginTitle">▶ MODE: SIGN IN</div>
+                        <div class="auth-mode-desc" id="authModeDesc" data-i18n="authModeLoginDesc">Access your existing account to load your level, XP, and quests.</div>
                     </div>
 
                     <form id="loginForm" method="post" class="auth-form">
@@ -511,7 +516,8 @@
                                 <button type="button" class="pw-toggle-btn" data-toggle-pw="loginPassword" aria-pressed="false">[SHOW]</button>
                             </div>
                         </div>
-                        <div class="dialog-actions">
+                        <div class="auth-form-footer">
+                            <button type="button" class="auth-switch-link" data-switch-auth="register" data-i18n="authSwitchToRegister">No account yet? [Create one →]</button>
                             <button type="submit" class="arcade-btn btn-start" id="loginSubmitBtn" data-i18n="authSignInBtn">[▶ SIGN IN]</button>
                         </div>
                     </form>
@@ -558,8 +564,9 @@
                             </div>
                             <span class="auth-hint" data-i18n="authPwHint">Minimum 8 characters. Paste and password managers are supported.</span>
                         </div>
-                        <div class="dialog-actions">
-                            <button type="submit" class="arcade-btn btn-start" id="registerSubmitBtn" data-i18n="authRegisterBtn">[+ CREATE ACCOUNT]</button>
+                        <div class="auth-form-footer">
+                            <button type="button" class="auth-switch-link" data-switch-auth="login" data-i18n="authSwitchToLogin">Already have an account? [← Sign in]</button>
+                            <button type="submit" class="arcade-btn btn-exec auth-register-submit" id="registerSubmitBtn" data-i18n="authRegisterBtn">[+ CREATE ACCOUNT]</button>
                         </div>
                     </form>
                 </div>
@@ -589,6 +596,6 @@
         </div>
     </dialog>
 
-    <script src="app.js"></script>
+    <script src="app.js?v=20261225-3"></script>
 </body>
 </html>
