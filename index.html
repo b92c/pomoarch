@@ -7,10 +7,6 @@
     <title>arch@pomotimer :: ~ [HyprPomo 8-Bit]</title>
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,600;0,700;1,400&family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
-
     <link rel="stylesheet" href="styles.css">
 </head>
 <body class="crt-enabled">
@@ -63,6 +59,9 @@
             </button>
             <button type="button" class="wb-module" id="toggleLangBtn" title="Switch language (EN / PT)" data-i18n-title="langBtnTitle">
                 [🌐 LANG: EN]
+            </button>
+            <button type="button" class="wb-module wb-auth" id="authBtn" command="show-modal" commandfor="auth-dialog" title="Sign in or sync progress" data-i18n-title="authBtnTitle">
+                [👤 LOGIN]
             </button>
             <button type="button" class="wb-module wb-accent" id="openSettingsBtn" command="show-modal" commandfor="dotfiles-dialog" title="Edit dotfiles.conf" data-i18n-title="settingsBtnTitle">
                 [⚙ dotfiles.conf]
@@ -185,7 +184,7 @@
                     <div class="xp-bar-row">
                         <span class="xp-label">XP</span>
                         <div class="xp-track" aria-hidden="true">
-                            <div class="xp-fill" id="xpFill" style="width: 0%;"></div>
+                            <div class="xp-fill" id="xpFill"></div>
                         </div>
                         <span class="xp-val" id="xpText">0/100</span>
                     </div>
@@ -316,14 +315,14 @@
                             <li><span class="fk" data-i18n="fetchStreakLabel">Streak:</span> <span id="fetchStreak">0 cycles</span></li>
                         </ul>
                         <div class="ansi-palette" aria-hidden="true">
-                            <span class="ansi-b" style="background:#45475a"></span>
-                            <span class="ansi-b" style="background:#f38ba8"></span>
-                            <span class="ansi-b" style="background:#a6e3a1"></span>
-                            <span class="ansi-b" style="background:#f9e2af"></span>
-                            <span class="ansi-b" style="background:#1793d1"></span>
-                            <span class="ansi-b" style="background:#cba6f7"></span>
-                            <span class="ansi-b" style="background:#89dceb"></span>
-                            <span class="ansi-b" style="background:#cdd6f4"></span>
+                            <span class="ansi-b ansi-0"></span>
+                            <span class="ansi-b ansi-1"></span>
+                            <span class="ansi-b ansi-2"></span>
+                            <span class="ansi-b ansi-3"></span>
+                            <span class="ansi-b ansi-4"></span>
+                            <span class="ansi-b ansi-5"></span>
+                            <span class="ansi-b ansi-6"></span>
+                            <span class="ansi-b ansi-7"></span>
                         </div>
                     </div>
                 </div>
@@ -350,36 +349,36 @@
                     <button type="button" class="man-tab" role="tab" aria-selected="false" data-man="about" data-i18n="manTabAbout">ABOUT</button>
                 </div>
 
-                <div class="man-panel is-active" data-man-panel="keys" data-i18n-html="manPanelKeys">
-                    <p class="man-heading">NAME</p>
-                    <p class="man-indent">pomotimer — r/unixporn + 8-bit RPG HUD Pomodoro timer</p>
-                    <p class="man-heading">KEYBINDINGS</p>
+                <div class="man-panel is-active" data-man-panel="keys">
+                    <p class="man-heading" data-i18n="manKeysNameHeading">NAME</p>
+                    <p class="man-indent" data-i18n="manKeysNameBody">pomotimer — r/unixporn + 8-bit RPG HUD Pomodoro timer</p>
+                    <p class="man-heading" data-i18n="manKeysBindingsHeading">KEYBINDINGS</p>
                     <table class="man-table">
                         <tbody>
-                            <tr><td><kbd>Space</kbd></td><td>Start / Pause current timer</td></tr>
-                            <tr><td><kbd>R</kbd></td><td>Reset current timer phase</td></tr>
-                            <tr><td><kbd>N</kbd></td><td>Skip to next phase (Focus / Break)</td></tr>
-                            <tr><td><kbd>/</kbd></td><td>Focus <code>$ task add</code> input</td></tr>
-                            <tr><td><kbd>1</kbd> - <kbd>3</kbd></td><td>Switch mode (Pomodoro / Short / Long)</td></tr>
+                            <tr><td><kbd>Space</kbd></td><td data-i18n="manKeySpaceDesc">Start / Pause current timer</td></tr>
+                            <tr><td><kbd>R</kbd></td><td data-i18n="manKeyRDesc">Reset current timer phase</td></tr>
+                            <tr><td><kbd>N</kbd></td><td data-i18n="manKeyNDesc">Skip to next phase (Focus / Break)</td></tr>
+                            <tr><td><kbd>/</kbd></td><td><span data-i18n="manKeySlashPrefix">Focus</span> <code>$ task add</code> <span data-i18n="manKeySlashSuffix">input</span></td></tr>
+                            <tr><td><kbd>1</kbd> - <kbd>3</kbd></td><td data-i18n="manKeyDigitsDesc">Switch mode (Pomodoro / Short / Long)</td></tr>
                         </tbody>
                     </table>
                 </div>
 
-                <div class="man-panel" data-man-panel="features" data-i18n-html="manPanelFeatures">
-                    <p class="man-heading">POMODORO ENGINE</p>
-                    <p class="man-indent">Alternate deep focus blocks (25m default) with short breaks (5m) and long breaks (15m). Adjust durations inline or in <code>dotfiles.conf</code> with 8-bit chiptune alerts.</p>
-                    <p class="man-heading">QUEST LOG (TO-DO LIST)</p>
-                    <p class="man-indent">Manage tasks with tags, pomodoro estimates, and Active Quest targeting. Data is saved automatically in your browser (localStorage + cookies).</p>
+                <div class="man-panel" data-man-panel="features">
+                    <p class="man-heading" data-i18n="manFeatEngineHeading">POMODORO ENGINE</p>
+                    <p class="man-indent"><span data-i18n="manFeatEnginePrefix">Alternate deep focus blocks (25m default) with short breaks (5m) and long breaks (15m). Adjust durations inline or in</span> <code>dotfiles.conf</code> <span data-i18n="manFeatEngineSuffix">with 8-bit chiptune alerts.</span></p>
+                    <p class="man-heading" data-i18n="manFeatQuestHeading">QUEST LOG (TO-DO LIST)</p>
+                    <p class="man-indent" data-i18n="manFeatQuestBody">Manage tasks with tags, pomodoro estimates, and Active Quest targeting. Data is saved automatically in your browser (localStorage) or synced to your account.</p>
                 </div>
 
-                <div class="man-panel" data-man-panel="pricing" data-i18n-html="manPanelPricing">
-                    <p class="man-heading">LICENSE &amp; PRICING</p>
-                    <p class="man-indent"><strong class="c-green">FREE FOREVER (GPL / FOSS Spirit):</strong> 100% free, no hidden fees, no subscriptions, and zero distractions. Pure Arch Linux productivity.</p>
+                <div class="man-panel" data-man-panel="pricing">
+                    <p class="man-heading" data-i18n="manPricingHeading">LICENSE &amp; PRICING</p>
+                    <p class="man-indent"><strong class="c-green" data-i18n="manPricingStrong">FREE FOREVER (GPL / FOSS Spirit):</strong> <span data-i18n="manPricingBody">100% free, no hidden fees, no subscriptions, and zero distractions. Pure Arch Linux productivity.</span></p>
                 </div>
 
-                <div class="man-panel" data-man-panel="about" data-i18n-html="manPanelAbout">
-                    <p class="man-heading">POMODORO TECHNIQUE</p>
-                    <p class="man-indent">Created by Francesco Cirillo in the late 1980s, it breaks work into 25-minute intervals separated by short breaks to maintain focus, avoid burnout, and beat procrastination. Take a long break every 4 cycles.</p>
+                <div class="man-panel" data-man-panel="about">
+                    <p class="man-heading" data-i18n="manAboutHeading">POMODORO TECHNIQUE</p>
+                    <p class="man-indent" data-i18n="manAboutBody">Created by Francesco Cirillo in the late 1980s, it breaks work into 25-minute intervals separated by short breaks to maintain focus, avoid burnout, and beat procrastination. Take a long break every 4 cycles.</p>
                 </div>
             </div>
         </section>
@@ -453,6 +452,140 @@
                     <button type="submit" value="save" class="arcade-btn btn-start" data-i18n="btnSave">[💾 :wq SAVE]</button>
                 </div>
             </form>
+        </div>
+    </dialog>
+
+    <!-- Native Modal Dialog for Authentication & Cloud Sync -->
+    <dialog id="auth-dialog" closedby="any" aria-labelledby="auth-dialog-title">
+        <div class="dialog-frame">
+            <div class="wm-titlebar">
+                <div class="wm-dots" aria-hidden="true">
+                    <span class="dot dot-red"></span>
+                    <span class="dot dot-yellow"></span>
+                    <span class="dot dot-green"></span>
+                </div>
+                <h2 class="wm-title" id="auth-dialog-title">ssh auth@pomoarch --sync</h2>
+                <form method="dialog">
+                    <button type="submit" value="cancel" class="dialog-close-btn" aria-label="Close account dialog" data-i18n-aria="closeAuthAria">[✖]</button>
+                </form>
+            </div>
+
+            <div class="dialog-content">
+                <div id="authFeedback" class="auth-feedback" role="alert" hidden></div>
+
+                <!-- Guest View (Sign In / Create Account) -->
+                <div id="authGuestPanel">
+                    <div class="auth-tabs" role="tablist" aria-label="Authentication options" data-i18n-aria="authTabsAria">
+                        <button type="button" class="auth-tab is-active" role="tab" aria-selected="true" id="authTabLogin" data-auth-tab="login" data-i18n="authTabLogin">
+                            SIGN IN
+                        </button>
+                        <button type="button" class="auth-tab" role="tab" aria-selected="false" id="authTabRegister" data-auth-tab="register" data-i18n="authTabRegister">
+                            CREATE ACCOUNT
+                        </button>
+                    </div>
+
+                    <form id="loginForm" method="post" class="auth-form">
+                        <div class="auth-field">
+                            <label for="loginEmail" data-i18n="authEmailLabel">EMAIL</label>
+                            <input
+                                type="email"
+                                id="loginEmail"
+                                name="email"
+                                autocomplete="username"
+                                spellcheck="false"
+                                enterkeyhint="next"
+                                required
+                            >
+                        </div>
+                        <div class="auth-field">
+                            <label for="loginPassword" data-i18n="authPasswordLabel">PASSWORD</label>
+                            <div class="password-row">
+                                <input
+                                    type="password"
+                                    id="loginPassword"
+                                    name="password"
+                                    autocomplete="current-password"
+                                    enterkeyhint="done"
+                                    required
+                                >
+                                <button type="button" class="pw-toggle-btn" data-toggle-pw="loginPassword" aria-pressed="false">[SHOW]</button>
+                            </div>
+                        </div>
+                        <div class="dialog-actions">
+                            <button type="submit" class="arcade-btn btn-start" id="loginSubmitBtn" data-i18n="authSignInBtn">[▶ SIGN IN]</button>
+                        </div>
+                    </form>
+
+                    <form id="registerForm" method="post" class="auth-form" hidden>
+                        <div class="auth-field">
+                            <label for="regName" data-i18n="authNameLabel">DISPLAY NAME</label>
+                            <input
+                                type="text"
+                                id="regName"
+                                name="fullname"
+                                autocomplete="name"
+                                maxlength="60"
+                                enterkeyhint="next"
+                                required
+                            >
+                        </div>
+                        <div class="auth-field">
+                            <label for="regEmail" data-i18n="authEmailLabel">EMAIL</label>
+                            <input
+                                type="email"
+                                id="regEmail"
+                                name="email"
+                                autocomplete="username"
+                                spellcheck="false"
+                                enterkeyhint="next"
+                                required
+                            >
+                        </div>
+                        <div class="auth-field">
+                            <label for="regPassword" data-i18n="authPasswordLabel">PASSWORD</label>
+                            <div class="password-row">
+                                <input
+                                    type="password"
+                                    id="regPassword"
+                                    name="new-password"
+                                    autocomplete="new-password"
+                                    minlength="8"
+                                    maxlength="128"
+                                    enterkeyhint="done"
+                                    required
+                                >
+                                <button type="button" class="pw-toggle-btn" data-toggle-pw="regPassword" aria-pressed="false">[SHOW]</button>
+                            </div>
+                            <span class="auth-hint" data-i18n="authPwHint">Minimum 8 characters. Paste and password managers are supported.</span>
+                        </div>
+                        <div class="dialog-actions">
+                            <button type="submit" class="arcade-btn btn-start" id="registerSubmitBtn" data-i18n="authRegisterBtn">[+ CREATE ACCOUNT]</button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Authenticated View -->
+                <div id="authAccountPanel" hidden>
+                    <div class="account-card">
+                        <div class="account-row">
+                            <span class="account-key" data-i18n="authSignedInAs">SIGNED IN AS:</span>
+                            <strong id="accountName"></strong>
+                        </div>
+                        <div class="account-row">
+                            <span class="account-key">EMAIL:</span>
+                            <span id="accountEmail"></span>
+                        </div>
+                        <div class="account-row">
+                            <span class="account-key" data-i18n="authSyncLabel">CLOUD SYNC:</span>
+                            <span id="accountSyncStatus" class="c-green">SYNCED</span>
+                        </div>
+                    </div>
+                    <div class="dialog-actions account-actions">
+                        <button type="button" class="arcade-btn btn-reset" id="importLocalBtn" data-i18n="authImportBtn">[⬆ IMPORT LOCAL]</button>
+                        <button type="button" class="arcade-btn btn-next" id="logoutBtn" data-i18n="authLogoutBtn">[⏻ LOGOUT]</button>
+                    </div>
+                </div>
+            </div>
         </div>
     </dialog>
 
