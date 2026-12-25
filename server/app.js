@@ -34,6 +34,7 @@ const STATIC_ALLOWLIST = new Map([
   ['/styles.css', 'styles.css'],
   ['/app.js', 'app.js'],
   ['/favicon.svg', 'favicon.svg'],
+  ['/favicon.ico', 'favicon.svg'],
   ['/assets/screenshot.png', path.join('assets', 'screenshot.png')],
   ['/fonts/jetbrains-mono-latin.woff2', path.join('fonts', 'jetbrains-mono-latin.woff2')],
   ['/fonts/jetbrains-mono-latin-ext.woff2', path.join('fonts', 'jetbrains-mono-latin-ext.woff2')],
@@ -495,6 +496,14 @@ export function createApp(options = {}) {
     const allowedRel = STATIC_ALLOWLIST.get(req.path);
     if (!allowedRel) {
       return res.status(404).json({ error: 'Not found' });
+    }
+    if (req.path === '/' || req.path === '/index.html') {
+      res.setHeader('Cache-Control', 'no-cache, must-revalidate');
+    } else {
+      res.setHeader('Cache-Control', 'public, max-age=3600, must-revalidate');
+    }
+    if (req.path === '/favicon.ico') {
+      res.type('image/svg+xml');
     }
     return res.sendFile(path.join(PROJECT_ROOT, allowedRel));
   });

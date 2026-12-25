@@ -128,8 +128,14 @@ const I18N = {
     authBtnGuest: '[👤 LOGIN]',
     closeAuthAria: 'Close account dialog',
     authTabsAria: 'Authentication options',
-    authTabLogin: 'SIGN IN',
-    authTabRegister: 'CREATE ACCOUNT',
+    authTabLogin: '▶ SIGN IN',
+    authTabRegister: '+ CREATE ACCOUNT',
+    authModeLoginTitle: '▶ MODE: SIGN IN',
+    authModeLoginDesc: 'Access your existing account to load your level, XP, and quests.',
+    authModeRegisterTitle: '+ MODE: CREATE ACCOUNT',
+    authModeRegisterDesc: 'Create a cloud profile and save your current progress across devices.',
+    authSwitchToRegister: 'No account yet? [Create one →]',
+    authSwitchToLogin: 'Already have an account? [← Sign in]',
     authNameLabel: 'DISPLAY NAME',
     authEmailLabel: 'EMAIL',
     authPasswordLabel: 'PASSWORD',
@@ -137,14 +143,24 @@ const I18N = {
     authHidePw: '[HIDE]',
     authPwHint: 'Minimum 8 characters. Paste and password managers are supported.',
     authSignInBtn: '[▶ SIGN IN]',
+    authSigningInBtn: '[⏳ SIGNING IN...]',
     authRegisterBtn: '[+ CREATE ACCOUNT]',
+    authRegisteringBtn: '[⏳ CREATING...]',
     authSignedInAs: 'SIGNED IN AS:',
     authSyncLabel: 'CLOUD SYNC:',
     authSynced: 'SYNCED',
     authSyncing: 'SYNCING...',
     authSyncError: 'OFFLINE / ERROR',
     authImportBtn: '[⬆ IMPORT LOCAL]',
+    authImportingBtn: '[⏳ IMPORTING...]',
     authLogoutBtn: '[⏻ LOGOUT]',
+    authLoggingOutBtn: '[⏳ SIGNING OUT...]',
+    authPendingLogin: '⏳ Authenticating credentials with server...',
+    authPendingRegister: '⏳ Creating your account and syncing progress...',
+    authPendingImport: '⏳ Merging local guest progress into your account...',
+    authPendingLogout: '⏳ Revoking server session...',
+    authLoginSuccess: '✔ Signed in as {name}! Cloud sync active.',
+    authRegisterSuccess: '✔ Account created! Welcome, {name}!',
     authLogoutWarn: 'Signed out locally, but the server session could not be revoked.',
     authImportDone: 'Local guest progress and tasks merged to your account.',
     authNetworkError: 'Could not reach the authentication server.',
@@ -252,8 +268,14 @@ const I18N = {
     authBtnGuest: '[👤 ENTRAR]',
     closeAuthAria: 'Fechar janela da conta',
     authTabsAria: 'Opções de autenticação',
-    authTabLogin: 'ENTRAR',
-    authTabRegister: 'CRIAR CONTA',
+    authTabLogin: '▶ ENTRAR',
+    authTabRegister: '+ CRIAR CONTA',
+    authModeLoginTitle: '▶ MODO: ENTRAR NA CONTA',
+    authModeLoginDesc: 'Acesse sua conta existente para carregar seu nível, XP e quests.',
+    authModeRegisterTitle: '+ MODO: CRIAR NOVA CONTA',
+    authModeRegisterDesc: 'Crie um perfil na nuvem e salve seu progresso atual em qualquer dispositivo.',
+    authSwitchToRegister: 'Ainda não tem conta? [Criar agora →]',
+    authSwitchToLogin: 'Já possui uma conta? [← Entrar]',
     authNameLabel: 'NOME DE EXIBIÇÃO',
     authEmailLabel: 'EMAIL',
     authPasswordLabel: 'SENHA',
@@ -261,14 +283,24 @@ const I18N = {
     authHidePw: '[OCULTAR]',
     authPwHint: 'Mínimo de 8 caracteres. Colar senha e gerenciadores são suportados.',
     authSignInBtn: '[▶ ENTRAR]',
+    authSigningInBtn: '[⏳ ENTRANDO...]',
     authRegisterBtn: '[+ CRIAR CONTA]',
+    authRegisteringBtn: '[⏳ CRIANDO...]',
     authSignedInAs: 'CONECTADO COMO:',
     authSyncLabel: 'SYNC NUVEM:',
     authSynced: 'SINCRONIZADO',
     authSyncing: 'SINCRONIZANDO...',
     authSyncError: 'OFFLINE / ERRO',
     authImportBtn: '[⬆ IMPORTAR LOCAL]',
+    authImportingBtn: '[⏳ IMPORTANDO...]',
     authLogoutBtn: '[⏻ SAIR]',
+    authLoggingOutBtn: '[⏳ SAINDO...]',
+    authPendingLogin: '⏳ Autenticando credenciais no servidor...',
+    authPendingRegister: '⏳ Criando sua conta e sincronizando progresso...',
+    authPendingImport: '⏳ Mesclando progresso local na sua conta...',
+    authPendingLogout: '⏳ Encerrando sessão no servidor...',
+    authLoginSuccess: '✔ Conectado como {name}! Sync na nuvem ativo.',
+    authRegisterSuccess: '✔ Conta criada! Bem-vindo(a), {name}!',
     authLogoutWarn: 'Sessão encerrada localmente, mas não foi possível revogar no servidor.',
     authImportDone: 'Progresso e tarefas locais importados para sua conta.',
     authNetworkError: 'Não foi possível conectar ao servidor de autenticação.',
@@ -358,6 +390,8 @@ const el =
         authGuestPanel: document.getElementById('authGuestPanel'),
         authAccountPanel: document.getElementById('authAccountPanel'),
         authTabs: document.querySelectorAll('.auth-tab'),
+        authModeTitle: document.getElementById('authModeTitle'),
+        authModeDesc: document.getElementById('authModeDesc'),
         loginForm: document.getElementById('loginForm'),
         loginEmail: document.getElementById('loginEmail'),
         loginPassword: document.getElementById('loginPassword'),
@@ -1607,12 +1641,34 @@ function setupQuestDragAndDrop() {
 let cloudSyncTimer = null;
 let authBusy = false;
 
-function setAuthBusy(busy) {
+function setAuthBusy(busy, activeOp = null) {
   authBusy = busy;
-  if (el.loginSubmitBtn) el.loginSubmitBtn.disabled = busy;
-  if (el.registerSubmitBtn) el.registerSubmitBtn.disabled = busy;
-  if (el.importLocalBtn) el.importLocalBtn.disabled = busy;
-  if (el.logoutBtn) el.logoutBtn.disabled = busy;
+  const buttons = [el.loginSubmitBtn, el.registerSubmitBtn, el.importLocalBtn, el.logoutBtn];
+  buttons.forEach((btn) => {
+    if (!btn) return;
+    btn.disabled = busy;
+    btn.classList.toggle('is-loading', busy);
+  });
+  el.authTabs?.forEach((tab) => {
+    tab.disabled = busy;
+  });
+
+  if (el.loginSubmitBtn) {
+    el.loginSubmitBtn.textContent =
+      busy && activeOp === 'login' ? t('authSigningInBtn') : t('authSignInBtn');
+  }
+  if (el.registerSubmitBtn) {
+    el.registerSubmitBtn.textContent =
+      busy && activeOp === 'register' ? t('authRegisteringBtn') : t('authRegisterBtn');
+  }
+  if (el.importLocalBtn) {
+    el.importLocalBtn.textContent =
+      busy && activeOp === 'import' ? t('authImportingBtn') : t('authImportBtn');
+  }
+  if (el.logoutBtn) {
+    el.logoutBtn.textContent =
+      busy && activeOp === 'logout' ? t('authLoggingOutBtn') : t('authLogoutBtn');
+  }
 }
 
 function resetAuthForms({ clearIdentity = false } = {}) {
@@ -1694,17 +1750,48 @@ function setSyncStatus(key, isError = false) {
   el.accountSyncStatus.classList.toggle('c-green', !isError);
 }
 
-function showAuthFeedback(message, isSuccess = false) {
+function showAuthFeedback(message, variant = 'error') {
   if (!el.authFeedback) return;
   if (!message) {
     el.authFeedback.hidden = true;
     el.authFeedback.textContent = '';
-    el.authFeedback.classList.remove('is-success');
+    el.authFeedback.classList.remove('is-success', 'is-pending');
     return;
   }
+  const normalizedVariant =
+    variant === true ? 'success' : variant === false ? 'error' : variant;
   el.authFeedback.hidden = false;
   el.authFeedback.textContent = message;
-  el.authFeedback.classList.toggle('is-success', isSuccess);
+  el.authFeedback.classList.toggle('is-success', normalizedVariant === 'success');
+  el.authFeedback.classList.toggle('is-pending', normalizedVariant === 'pending');
+}
+
+function setAuthMode(mode, { focusFirst = false } = {}) {
+  const targetMode = mode === 'register' ? 'register' : 'login';
+  if (el.authGuestPanel) {
+    el.authGuestPanel.dataset.authMode = targetMode;
+  }
+  el.authTabs?.forEach((tBtn) => {
+    const active = tBtn.dataset.authTab === targetMode;
+    tBtn.classList.toggle('is-active', active);
+    tBtn.setAttribute('aria-selected', String(active));
+  });
+  if (el.loginForm) el.loginForm.hidden = targetMode !== 'login';
+  if (el.registerForm) el.registerForm.hidden = targetMode !== 'register';
+  if (el.authModeTitle) {
+    el.authModeTitle.dataset.i18n =
+      targetMode === 'register' ? 'authModeRegisterTitle' : 'authModeLoginTitle';
+    el.authModeTitle.textContent = t(el.authModeTitle.dataset.i18n);
+  }
+  if (el.authModeDesc) {
+    el.authModeDesc.dataset.i18n =
+      targetMode === 'register' ? 'authModeRegisterDesc' : 'authModeLoginDesc';
+    el.authModeDesc.textContent = t(el.authModeDesc.dataset.i18n);
+  }
+  if (focusFirst) {
+    const targetInput = targetMode === 'register' ? el.regName : el.loginEmail;
+    targetInput?.focus();
+  }
 }
 
 function renderAuthUi() {
@@ -1875,22 +1962,27 @@ function setupAuthDialog() {
     resetAuthForms();
   });
 
-  // Tab switching
+  // Tab switching & bottom mode switch links
   el.authTabs.forEach((tab) => {
     tab.addEventListener('click', () => {
+      if (authBusy) return;
       sfx.click();
       showAuthFeedback('');
       resetAuthForms();
-      const mode = tab.dataset.authTab;
-      el.authTabs.forEach((tBtn) => {
-        const active = tBtn === tab;
-        tBtn.classList.toggle('is-active', active);
-        tBtn.setAttribute('aria-selected', String(active));
-      });
-      el.loginForm.hidden = mode !== 'login';
-      el.registerForm.hidden = mode !== 'register';
+      setAuthMode(tab.dataset.authTab, { focusFirst: true });
     });
   });
+
+  el.authDialog.querySelectorAll('[data-switch-auth]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      if (authBusy) return;
+      sfx.click();
+      showAuthFeedback('');
+      resetAuthForms();
+      setAuthMode(btn.dataset.switchAuth, { focusFirst: true });
+    });
+  });
+  setAuthMode('login');
 
   // Show/hide password toggles
   el.authDialog.querySelectorAll('[data-toggle-pw]').forEach((btn) => {
@@ -1908,8 +2000,8 @@ function setupAuthDialog() {
   el.loginForm.addEventListener('submit', async (e) => {
     e.preventDefault();
     if (authBusy) return;
-    setAuthBusy(true);
-    showAuthFeedback('');
+    setAuthBusy(true, 'login');
+    showAuthFeedback(t('authPendingLogin'), 'pending');
     try {
       const res = await apiFetch('/api/auth/login', {
         method: 'POST',
@@ -1920,16 +2012,20 @@ function setupAuthDialog() {
       });
       const data = await res.json().catch(() => ({}));
       if (!res.ok) {
-        showAuthFeedback(data.error || t('authNetworkError'));
+        showAuthFeedback(data.error || t('authNetworkError'), 'error');
         return;
       }
       resetAuthForms();
       state.user = data.user;
       sfx.questDone();
       renderAuthUi();
+      showAuthFeedback(
+        t('authLoginSuccess', { name: data.user.displayName || data.user.email }),
+        'success'
+      );
       await fetchCloudState();
     } catch {
-      showAuthFeedback(t('authNetworkError'));
+      showAuthFeedback(t('authNetworkError'), 'error');
     } finally {
       setAuthBusy(false);
     }
@@ -1939,8 +2035,8 @@ function setupAuthDialog() {
   el.registerForm.addEventListener('submit', async (e) => {
     e.preventDefault();
     if (authBusy) return;
-    setAuthBusy(true);
-    showAuthFeedback('');
+    setAuthBusy(true, 'register');
+    showAuthFeedback(t('authPendingRegister'), 'pending');
     const hadCloudData = state.isHydratedFromCloud;
     try {
       const res = await apiFetch('/api/auth/register', {
@@ -1953,20 +2049,24 @@ function setupAuthDialog() {
       });
       const data = await res.json().catch(() => ({}));
       if (!res.ok) {
-        showAuthFeedback(data.error || t('authNetworkError'));
+        showAuthFeedback(data.error || t('authNetworkError'), 'error');
         return;
       }
       resetAuthForms();
       state.user = data.user;
       sfx.questDone();
       renderAuthUi();
+      showAuthFeedback(
+        t('authRegisterSuccess', { name: data.user.displayName || data.user.email }),
+        'success'
+      );
       if (!hadCloudData) {
         await syncStateToServer();
       } else {
         await fetchCloudState();
       }
     } catch {
-      showAuthFeedback(t('authNetworkError'));
+      showAuthFeedback(t('authNetworkError'), 'error');
     } finally {
       setAuthBusy(false);
     }
@@ -2015,8 +2115,8 @@ function setupAuthDialog() {
   // Import local guest progress/tasks
   el.importLocalBtn.addEventListener('click', async () => {
     if (authBusy) return;
-    setAuthBusy(true);
-    showAuthFeedback('');
+    setAuthBusy(true, 'import');
+    showAuthFeedback(t('authPendingImport'), 'pending');
     try {
       const guestPayload = readGuestLocalStateForImport();
       const res = await apiFetch('/api/state/import', {
@@ -2029,15 +2129,15 @@ function setupAuthDialog() {
         return;
       }
       if (!res.ok) {
-        showAuthFeedback(data.error || t('authNetworkError'));
+        showAuthFeedback(data.error || t('authNetworkError'), 'error');
         return;
       }
       hydrateStateFromCloud(data);
       setSyncStatus('authSynced');
-      showAuthFeedback(t('authImportDone'), true);
+      showAuthFeedback(t('authImportDone'), 'success');
       sfx.questDone();
     } catch {
-      showAuthFeedback(t('authNetworkError'));
+      showAuthFeedback(t('authNetworkError'), 'error');
     } finally {
       setAuthBusy(false);
     }
@@ -2046,8 +2146,8 @@ function setupAuthDialog() {
   // Logout
   el.logoutBtn.addEventListener('click', async () => {
     if (authBusy) return;
-    setAuthBusy(true);
-    showAuthFeedback('');
+    setAuthBusy(true, 'logout');
+    showAuthFeedback(t('authPendingLogout'), 'pending');
     let logoutFailed = false;
     try {
       const res = await apiFetch('/api/auth/logout', { method: 'POST' });
@@ -2058,8 +2158,9 @@ function setupAuthDialog() {
       logoutFailed = true;
     } finally {
       resetToGuestState();
+      setAuthMode('login');
       if (logoutFailed) {
-        showAuthFeedback(t('authLogoutWarn'));
+        showAuthFeedback(t('authLogoutWarn'), 'error');
       }
       sfx.click();
       setAuthBusy(false);
